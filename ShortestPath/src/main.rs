@@ -11,7 +11,8 @@ pub struct Edge{
 
 pub struct Vertex{
     pub color: Color,
-    pub edges: Vec<Edge>
+    pub edges: Vec<Edge>,
+    pub weight: u32
 }
 
 pub struct Graph{
@@ -27,7 +28,8 @@ impl Graph{
         self.vertices.push(
             Vertex{
                 color,
-                edges: Vec::new()
+                edges: Vec::new(),
+                weight: 0
             }
         )
     }
