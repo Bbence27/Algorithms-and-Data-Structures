@@ -1,4 +1,4 @@
-use crate::graph::{self, Color, Graph};
+use crate::graph::{Graph};
 
 pub fn shortest_path(start: usize, graph: &mut Graph){
     if graph.vertices.len() == 0 {
@@ -10,7 +10,7 @@ pub fn shortest_path(start: usize, graph: &mut Graph){
     }
     graph.vertices[start].weight = 0;
 
-    for i in 0..graph.vertices.len()-1{
+    for _ in 0..graph.vertices.len()-1{
         for v in 0..graph.vertices.len(){
             if graph.vertices[v].weight == u32::MAX{
                 continue;

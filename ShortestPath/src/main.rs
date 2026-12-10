@@ -25,12 +25,33 @@ fn main() {
     graph.add_edge(f, g, 1);
     graph.add_edge(g, h, 1);
 
-    algorithms::dijkstra::shortest_path(a, &mut graph);
+    let mut graph_dijkstra = graph.clone();
+    let mut graph_bellman = graph;
 
-    for (i, vertex) in graph.vertices.iter().enumerate() {
+    let start_dijkstra = std::time::Instant::now();
+    algorithms::dijkstra::shortest_path(a, &mut graph_dijkstra);
+    let duration_dijkstra = start_dijkstra.elapsed();
+
+    let start_bellman = std::time::Instant::now();
+    algorithms::bellmanford::shortest_path(a, &mut graph_bellman);
+    let duration_bellman = start_bellman.elapsed();
+
+    
+    println!("=== Dijkstra ===");
+    for (i, vertex) in graph_dijkstra.vertices.iter().enumerate() {
         println!(
             "Vertex {}: weight = {}, color = {:?}",
             labels[i], vertex.weight, vertex.color
         );
     }
+    println!("{:?}", duration_dijkstra);
+
+    println!("\n=== Bellman-Ford ===");
+    for (i, vertex) in graph_bellman.vertices.iter().enumerate() {
+        println!("Vertex {}: weight = {}", labels[i], vertex.weight);
+    }
+    println!("{:?}", duration_bellman);
+
+
+
 }
