@@ -1,7 +1,7 @@
 use crate::graph::{Color, Graph};
 use crate::graph_quick_sort::quick_sort;
 
-fn shortest_path(start: usize, goal: usize, graph: &mut Graph){
+pub fn shortest_path(start: usize, graph: &mut Graph) {
     let mut tbi: Vec<usize> = Vec::new();
     graph.vertices[start].color = Color::Grey;
     graph.vertices[start].weight = 0;
@@ -10,16 +10,16 @@ fn shortest_path(start: usize, goal: usize, graph: &mut Graph){
         quick_sort(&mut tbi, graph);
         let v = tbi.remove(0);
 
-        let v_weight = graph.vertices[v].weight;
         let edges = graph.vertices[v].edges.clone();
 
         for edge in edges{
             let v_prime = edge.to;
             let new_weight = graph.vertices[v].weight + edge.weight;
 
-            match (graph.vertices[v_prime].color) {
+            match graph.vertices[v_prime].color {
                 Color::White => {graph.vertices[v_prime].color = Color::Grey;
-                                 graph.vertices[v_prime].weight = new_weight;}
+                                 graph.vertices[v_prime].weight = new_weight;
+                                 tbi.push(v_prime);}
                 Color::Grey  => {if graph.vertices[v_prime].weight > new_weight{
                                     graph.vertices[v_prime].weight = new_weight;
                                 }}
@@ -28,5 +28,4 @@ fn shortest_path(start: usize, goal: usize, graph: &mut Graph){
         }
         graph.vertices[v].color = Color::Black;
     }
-
 } 
