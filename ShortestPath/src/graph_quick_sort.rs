@@ -1,27 +1,27 @@
 use crate::graph::Graph;
 
-fn quick_sort(arr: &mut [(u32, usize, color)]){
-    if arr.len() <= 1{
+pub fn quick_sort(arr: &mut [usize], graph: &Graph) {
+    if arr.len() <= 1 {
         return;
     }
 
-    let pivot_index = partition(arr);
-    quick_sort(&mut arr[0..pivot_index]);
-    quick_sort(&mut arr[pivot_index+1..arr.len()-1])
-
+    let pivot_index = partition(arr, graph);
+    quick_sort(&mut arr[0..pivot_index], graph);
+    quick_sort(&mut arr[pivot_index + 1..], graph);
 }
 
-fn partition(arr: &mut [(u32, usize, color)]) -> usize{
-    let pivot = arr[arr.len()-1].0;
+fn partition(arr: &mut [usize], graph: &Graph) -> usize {
+    let last = arr.len() - 1;
+    let pivot = graph.vertices[arr[last]].weight;
     let mut i = 0;
 
-    for j in 0..arr.len()-1{
-        if arr[j].0 <= pivot{
-            arr.swap(i,j);
-            i += 1
+    for j in 0..last {
+        if graph.vertices[arr[j]].weight <= pivot {
+            arr.swap(i, j);
+            i += 1;
         }
-
     }
-    arr.swap(i,arr.len()-1);
+
+    arr.swap(i, last);
     i
 }
